@@ -7,3 +7,8 @@ grass_meta_to_parquet() {
     parallel --resume-failed --joblog log-vector --results data/type=vector ogrinfo '{}' -json :::: vectors
     duckdb ':memory:' "copy (select (json::json).description::varchar as file, json as metadata from read_json_objects('data/*/1/*/stdout', format='unstructured')) to 'grass.parquet'"
 }
+
+# If arguments are provided, call the function
+if [ $# -ge 2 ]; then
+    grass_meta_to_parquet "$1" "$2"
+fi
