@@ -11,6 +11,7 @@ raster-to-cog = { description = "Convert raster data to COG format", cmd = ["./s
 csv-diff = { description = "Find differences in CSV files", cmd = ["./scripts/csv-diff.py"]}
 grass-metadata = { description = "Extract Grass GIS metadata", cmd = ["./scripts/grass-to-parquet.sh"]}
 wms-to-geotiff = { description = "Convert a WMS resource to a GeoTiff file", cmd = ["./scripts/wms-to-geotiff.py"] }
+mdb2duck = { description = "Convert an MDB database to DuckDB", cmd = ["./scripts/mdb2duck.sh"] }
 
 [dependencies]
 gdal = ">=3.12.2,<4"
@@ -20,3 +21,4 @@ typer = ">=0.29.3,<0.30"
 duckdb = ">=2.0.1,<3"
 rasterio = ">=1.5.0,<2"
 owslib = ">=0.36.0,<0.37"
+mdbtools = ">=1.0.1,<2"

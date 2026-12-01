@@ -10,7 +10,10 @@ process_table() {
     fi
     echo "${TABLENAME}"
     mdb-json -U "${FILENAME}" "${TABLENAME}" > "${TABLENAME}.json"
-    duckdb "${FILENAME}.duckdb" "$(envsubst<query.sql)"
+    duckdb "${FILENAME}.duckdb" "$(envsubst <<'SQL'
+create or replace table "$TABLENAME" AS SELECT * FROM read_ndjson("${TABLENAME}.json")
+SQL
+)"
     rm "${TABLENAME}.json"
     echo 'Inserted.'
 }
