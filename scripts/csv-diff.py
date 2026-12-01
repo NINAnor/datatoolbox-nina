@@ -1,18 +1,24 @@
+#!/usr/bin/env python3
 import duckdb
-import click
 import pathlib
+import typer
 
-@click.command()
-@click.argument("result", type=click.Path(exists=True), help="the target file to compare")
-@click.argument("source", type=click.Path(exists=True), help="the source file to compare")
-@click.argument("id_column_index", default=0, type=str, help="the index of the id column, 0 indexed")
-@click.option("--output", default=None, type=click.Path(), help="output diff as csv to this path")
-@click.option("--duckdb_file", default=None, type=click.Path(), help="run the processing inside a duckdb")
-@click.option("--ignore_columns", default=[], type=list[str], help="ignore this column for the report")
-def run(source, result, output, id_column_index, duckdb_file, ignore_columns):
+
+def run(
+    result: pathlib.Path = typer.Argument(..., exists=True, help="the target file to compare"),
+    source: pathlib.Path = typer.Argument(..., exists=True, help="the source file to compare"),
+    id_column_index: int = typer.Argument(0, help="the index of the id column, 0 indexed"),
+    output: pathlib.Path | None = typer.Option(None, help="output diff as csv to this path"),
+    duckdb_file: pathlib.Path | None = typer.Option(
+        None, "--duckdb_file", "--duckdb-file", help="run the processing inside a duckdb"
+    ),
+    ignore_columns: list[str] = typer.Option(
+        [], "--ignore_columns", "--ignore-columns", help="ignore this column for the report"
+    ),
+):
     if duckdb_file:
         pathlib.Path(duckdb_file).unlink()
-    conn = duckdb.connect(duckdb_file or ':memory:')
+    conn = duckdb.connect(str(duckdb_file) if duckdb_file else ':memory:')
     conn.sql(f"""
              create table "source" as select * from read_csv('{source}', header=false, AUTO_DETECT=true);
             """)
@@ -71,4 +77,4 @@ def run(source, result, output, id_column_index, duckdb_file, ignore_columns):
     conn.close()
 
 if __name__ == "__main__":
-    run()
+    typer.run(run)

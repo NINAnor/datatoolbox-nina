@@ -8,8 +8,10 @@ version = "0.1.0"
 [tasks]
 vector-to-pmtiles = { description = "Convert vector data to PMTiles format", cmd = ["./scripts/vector-to-pmtiles.sh"] }
 raster-to-cog = { description = "Convert raster data to COG format", cmd = ["./scripts/raster-to-cog.sh"] }
-
+csv-diff = { description = "Find differences in CSV files", cmd = ["./scripts/csv-diff.py"]}
 [dependencies]
 gdal = ">=3.12.2,<4"
 tippecanoe = ">=2.79.0,<3"
 parallel = ">=20260122,<20260123"
+typer = ">=0.29.3,<0.30"
+duckdb = ">=2.0.1,<3"
